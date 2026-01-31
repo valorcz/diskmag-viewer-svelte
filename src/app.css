@@ -1,0 +1,222 @@
+/* --- Modern Editorial Theme (Responsive Flexbox) --- */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  --bar-height: 64px;
+  --content-width: 740px;
+  
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Merriweather', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --accent: #ff6b00; 
+  --code-bg: #1e1e1e;
+  --border-color: #333;
+  --bar-bg: rgba(18, 18, 18, 0.85);
+  --bar-border: rgba(255, 255, 255, 0.1);
+  --vignette-start: rgba(18,18,18,1);
+  --vignette-mid: rgba(18,18,18,0);
+}
+
+[data-theme="light"] {
+  --bg-color: #f8f8f8;
+  --text-primary: #111111;
+  --text-secondary: #555555;
+  --accent: #d64900; 
+  --code-bg: #e5e5e5;
+  --border-color: #ddd;
+  --bar-bg: rgba(255, 255, 255, 0.85);
+  --bar-border: rgba(0, 0, 0, 0.1);
+  --vignette-start: rgba(248,248,248,1);
+  --vignette-mid: rgba(248,248,248,0);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body, html {
+  margin: 0; padding: 0;
+  width: 100%; height: 100%;
+  background-color: #121212; 
+  font-family: var(--font-sans);
+  overflow: hidden; 
+}
+
+.diskmag-root { 
+  display: flex;
+  flex-direction: column;
+  width: 100%; height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  transition: background-color 0.5s ease, color 0.5s ease;
+  overflow: hidden;
+  position: relative;
+  touch-action: none; 
+}
+
+#app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+canvas#starfield {
+  position: absolute; inset: 0; z-index: 0;
+  opacity: 0.2; pointer-events: none;
+  width: 100%; height: 100%;
+  transition: filter 0.5s;
+}
+[data-theme="light"] canvas#starfield { filter: invert(1); opacity: 0.15; }
+
+#vignette-overlay {
+  position: absolute; inset: 0; z-index: 5;
+  background: linear-gradient(to bottom, 
+    var(--vignette-start) 0%, 
+    var(--vignette-mid) 10%, 
+    var(--vignette-mid) 90%, 
+    var(--vignette-start) 100%
+  );
+  pointer-events: none;
+  transition: background 0.5s;
+}
+
+#scroll-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding-top: 20vh;
+  padding-bottom: 30vh;
+  z-index: 10;
+  pointer-events: none; /* Touches pass through to root */
+}
+
+/* --- TYPOGRAPHY (Now Correctly Applied) --- */
+#content {
+  width: 90%; 
+  max-width: var(--content-width);
+  
+  color: var(--text-secondary);
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  font-weight: 300;
+  transition: color 0.5s;
+  
+  pointer-events: auto; /* Enable text selection */
+}
+
+#content h1, #content h2, #content h3 {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  margin-top: 3rem; margin-bottom: 1.5rem;
+  line-height: 1.1; letter-spacing: -0.02em;
+}
+
+#content h1 {
+  font-size: 3rem;
+  font-weight: 900; letter-spacing: -0.04em;
+  margin-bottom: 2rem;
+}
+
+#content h2 {
+  font-size: 1.8rem; font-weight: 800; padding-top: 2rem;
+  border-top: 4px solid var(--text-primary);
+  display: inline-block; width: 100%;
+}
+
+#content h3 { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+
+#content p { margin-bottom: 1.5rem; }
+#content strong { color: var(--text-primary); font-weight: 700; }
+#content a {
+  color: var(--text-primary); text-decoration: none;
+  border-bottom: 2px solid var(--accent);
+}
+
+#content blockquote {
+  font-family: var(--font-sans); 
+  font-size: 1.4rem; font-weight: 800; line-height: 1.3; 
+  color: var(--text-primary);
+  margin: 2rem 0; padding: 0 1rem;
+  text-align: center;
+}
+#content blockquote em { font-style: normal; color: var(--accent); }
+
+#content pre {
+  background: var(--code-bg); 
+  border: 1px solid var(--border-color);
+  border-radius: 8px; padding: 1rem; margin: 2rem 0;
+  overflow-x: auto; 
+  transition: background 0.5s, border-color 0.5s;
+}
+#content code { font-family: var(--font-mono); font-size: 0.9em; color: var(--accent); }
+#content p code {
+  background: rgba(125,125,125,0.1); padding: 0.2em 0.4em;
+  border-radius: 4px; color: var(--text-primary);
+}
+
+#content img {
+  display: block; width: 100%; height: auto;
+  margin: 2rem 0; border-radius: 4px;
+}
+
+/* --- STATUS BAR --- */
+#status-bar {
+  position: fixed; 
+  bottom: 1rem; left: 1rem; right: 1rem;
+  min-height: var(--bar-height);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: 0 1.5rem; z-index: 10000;
+  background: var(--bar-bg);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--bar-border);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  font-family: var(--font-mono); font-size: 0.8rem;
+  transition: background 0.5s, border-color 0.5s;
+}
+
+#intro-overlay {
+  position: fixed; inset: 0;
+  background: var(--bg-color);
+  color: var(--text-primary);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 9000;
+  transition: opacity 0.5s, visibility 0.5s, background 0.5s;
+  opacity: 1; visibility: visible;
+  padding: 1rem;
+}
+#intro-overlay.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.intro-box { 
+  display: flex; flex-direction: column; 
+  width: 100%; max-width: 500px;
+  max-height: 80vh; 
+}
+
+#toc-overlay {
+  position: fixed; inset: 0;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 8000;
+  display: flex; justify-content: center; align-items: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+#toc-overlay.is-open { opacity: 1; pointer-events: auto; }
+
+@media (min-width: 768px) {
+  #content h1 { font-size: 4.5rem; }
+  #content blockquote { font-size: 1.8rem; margin: 3rem -2rem; padding: 0 2rem; }
+  #content img { 
+    width: 100vw; max-width: 1000px;
+    margin-left: 50%; transform: translateX(-50%); 
+  }
+  #status-bar { bottom: 2rem; left: 2rem; right: 2rem; }
+}

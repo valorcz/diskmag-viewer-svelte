@@ -1,0 +1,26 @@
+[
+	{
+		"id": "01",
+		"title": "THE RENDER LOOP",
+		"file": "issues/issue01.md",
+		"date": "JAN 2026"
+	},
+	{
+		"id": "02",
+		"title": "Medvídek Pů",
+		"file": "issues/issue02.md",
+		"date": "FEB 2026"
+	},
+	{
+		"id": "03",
+		"title": "Přednáška",
+		"file": "issues/issue03.md",
+		"date": "FEB 2026"
+	},
+	{
+		"id": "04",
+		"title": "Security Checklist",
+		"file": "issues/issue04.md",
+		"date": "FEB 2026"
+	}
+]
