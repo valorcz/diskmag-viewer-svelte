@@ -22,6 +22,10 @@ const config = {
 			$components: 'src/components',
 			// $lib is added automatically, but you can explicitly add it if you want
 			$lib: 'src/lib' 
+		},
+		paths: {
+		    // If the env variable is set, use it. Otherwise default to empty string.
+		    base: process.env.BASE_PATH || ''
 		}
 	}
 };

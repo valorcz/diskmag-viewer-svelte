@@ -1,6 +1,8 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    
+    import { base } from '$app/paths';
+    import StatusBar from '$components/StatusBar.svelte'; // Import it
+
     let issues = $state<any[]>([]);
     let status = $state("LOADING INDEX...");
 
@@ -38,6 +40,8 @@
         <p class="status">{status}</p>
     </div>
 </div>
+
+<StatusBar />
 
 <style>
     /* Adapted from previous IntroOverlay styles */
