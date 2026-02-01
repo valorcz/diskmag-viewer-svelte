@@ -1,26 +1,12 @@
 <script lang="ts">
-    import { onMount } from 'svelte';
     import { base } from '$app/paths';
-    import StatusBar from '$components/StatusBar.svelte'; // Import it
+    import StatusBar from '$components/StatusBar.svelte';
 
-    let issues = $state<any[]>([]);
-    let status = $state("LOADING INDEX...");
-
-    onMount(async () => {
-        try {
-            const res = await fetch('/issues/index.json');
-            if (res.ok) {
-                const data = await res.json();
-                issues = data;
-                status = issues.length ? "[ SELECT ISSUE ]" : "NO ISSUES FOUND";
-            } else {
-                throw new Error("Index fetch failed");
-            }
-        } catch (e) {
-            status = "ERROR LOADING INDEX";
-            console.error(e);
-        }
-    });
+    // 1. Receive the data prop from +page.ts
+    let { data } = $props();
+    
+    // 2. Use the pre-loaded data directly
+    let issues = $derived(data.issues);
 </script>
 
 <div class="intro-screen">
@@ -29,15 +15,13 @@
         
         <div class="issue-selector">
             {#each issues as issue}
-                <a href="/issue/{issue.id}" class="issue-item">
+                <a href="{base}/issue/{issue.id}" class="issue-item">
                     <span class="issue-id">#{issue.id}</span>
                     <span class="issue-title">{issue.title}</span>
                     <span class="issue-date">{issue.date}</span>
                 </a>
             {/each}
         </div>
-
-        <p class="status">{status}</p>
     </div>
 </div>
 

@@ -1,89 +1,55 @@
 <script lang="ts">
-    import { page } from '$app/stores';
     import { goto } from '$app/navigation';
-    import { base } from '$app/paths'; // IMPORT THIS
+    import { base } from '$app/paths';
     import { onMount, onDestroy } from 'svelte';
-    import { marked } from 'marked';
     import { appState } from '$lib/physics.svelte';
 
-    // ... component imports (TextViewer, StatusBar, etc.) ...
     import TextViewer from '$components/TextViewer.svelte';
     import StatusBar from '$components/StatusBar.svelte';
     import TocOverlay from '$components/TocOverlay.svelte';
 
-    let content = $state<string[]>([]);
-    let tocItems = $state<any[]>([]);
+    // 1. Receive the pre-calculated data from +page.ts
+    let { data } = $props();
+
+    // 2. Derive state from the data
+    let content = $derived(data.content);
+    let tocItems = $derived(data.tocItems);
+
     let viewer: any;
     let audioEl = $state<HTMLAudioElement>();
     let frameId: number;
 
-    // Helper to join base + path cleanly
-    const resolvePath = (path: string) => {
-        const cleanPath = path.startsWith('/') ? path.slice(1) : path;
-        return `${base}/${cleanPath}`;
-    };
-
-    async function loadContent(id: string) {
-        try {
-            // FIX: Use base for index fetch
-            const idxRes = await fetch(`${base}/issues/index.json`);
-            const issues = await idxRes.json();
-            const issueData = issues.find((i: any) => i.id === id);
-
-            if (!issueData) throw new Error("Issue ID not found");
-
-            // FIX: Use helper to resolve markdown path
-            const fullPath = resolvePath(issueData.file);
-            const res = await fetch(fullPath);
-            
-            if (!res.ok) throw new Error(`File not found: ${fullPath}`);
-            const text = await res.text();
-            
-            /* ... parsing logic (marked) remains same ... */
-            const html = await marked.parse(text);
-            content = html.split(/(?=<h[1-2])/g);
-            tocItems = content.map((h, i) => {
-                const m = h.match(/^<(h[1-2]).*?>(.*?)<\/\1>/i);
-                return m ? { text: m[2].replace(/<[^>]+>/g,''), id: i } : null;
-            }).filter(Boolean);
-
-            /* ... physics reset logic remains same ... */
-            appState.y = 0;
-            appState.velocity = 0;
-            appState.isPlaying = true;
-            appState.audioActive = true;
-
-        } catch (e) {
-            console.error(e);
-            // FIX: Go to base URL on error
-            goto(`${base}/`);
-        }
-    }
-
+    // 3. Setup Physics & Audio (Browser Only)
     onMount(() => {
-        /* ... physics loop remains same ... */
+        // Reset Physics State
+        appState.y = 0;
+        appState.velocity = 0;
+        appState.isPlaying = true;
+        appState.audioActive = true;
+
+        // Start Loop
         const loop = () => {
             if (appState.isPlaying) appState.update();
             frameId = requestAnimationFrame(loop);
         };
         loop();
-        
-        loadContent($page.params.id);
     });
 
-    /* ... onDestroy and $effect remain same ... */
     onDestroy(() => {
-        if (typeof window !== 'undefined' && frameId) cancelAnimationFrame(frameId);
+        if (typeof window !== 'undefined' && frameId) {
+            cancelAnimationFrame(frameId);
+        }
         appState.isPlaying = false;
     });
 
+    // Reactive Audio Handling
     $effect(() => {
         if (!audioEl) return;
+        // Simple safe-check for play/pause
         appState.audioActive ? audioEl.play().catch(()=>{}) : audioEl.pause();
     });
 
     function handleKey(e: KeyboardEvent) {
-        // FIX: Go to base URL on Backspace
         if (e.code === 'Backspace') goto(`${base}/`);
         if (e.code === 'Escape') appState.isMenuOpen = !appState.isMenuOpen;
         appState.keys.add(e.code);
@@ -116,7 +82,12 @@
     
     <StatusBar audio={audioEl} />
     
-    <audio bind:this={audioEl} src="{base}/music01.mp3" loop crossorigin="anonymous"></audio>
+    <audio 
+        bind:this={audioEl} 
+        src="{base}/music01.mp3" 
+        loop 
+        crossorigin="anonymous"
+    ></audio>
 </div>
 
 <style>
