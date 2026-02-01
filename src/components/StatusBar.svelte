@@ -2,18 +2,20 @@
     import { appState } from '$lib/physics.svelte';
     import AudioVisualizer from './AudioVisualizer.svelte';
 
-    // Accept the audio element passed from the page
     let { audio } = $props();
 </script>
 
-<div id="status-bar">
-    <div class="status-row top">
-        {#if audio}
-            <AudioVisualizer {audio} />
-        {:else}
-            <div class="vis-placeholder"></div>
-        {/if}
-    </div>
+<div id="status-bar" class:compact={!appState.config.enableVisualizer}>
+    
+    {#if appState.config.enableVisualizer}
+        <div class="status-row top">
+            {#if audio}
+                <AudioVisualizer {audio} />
+            {:else}
+                <div class="vis-placeholder"></div>
+            {/if}
+        </div>
+    {/if}
 
     <div class="status-row bottom">
         <div class="status-group left">
@@ -21,17 +23,20 @@
                 <span class="icon">{appState.audioActive ? '●' : '○'}</span> 
                 <span>AUDIO</span>
             </button>
-
             <button class="status-pill" onclick={() => appState.toggleTheme()}>
                 <span class="icon">{appState.theme === 'dark' ? '☾' : '☼'}</span>
                 <span>THEME</span>
             </button>
         </div>
-
+        
         <div class="status-group center ticker-container">
             <div class="scroller-window">
                 <div class="scroller-text">
-                   // SYSTEM READY // READING MODE ACTIVE // USE ARROW KEYS OR DRAG TO NAVIGATE //
+                    {#if appState.config.debug}
+                        // DEBUG MODE ACTIVE // VELOCITY: {appState.velocity.toFixed(2)} // CHUNKS LOADED //
+                    {:else}
+                        // SYSTEM READY // READING MODE ACTIVE // USE ARROW KEYS OR DRAG TO NAVIGATE //
+                    {/if}
                 </div>
             </div>
         </div>
@@ -110,6 +115,15 @@
         border-bottom: 1px solid var(--bar-border);
         background: rgba(0,0,0,0.2); /* Darker background behind lights */
         opacity: 0.6; /* Tame the brightness */
+    }
+
+    /* COMPACT MODE: When visualizer is disabled */
+    #status-bar.compact {
+        height: 64px;
+        justify-content: center;
+    }
+    #status-bar.compact .status-row.bottom {
+        height: 100%; /* Take full height */
     }
     
     @keyframes ticker { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }

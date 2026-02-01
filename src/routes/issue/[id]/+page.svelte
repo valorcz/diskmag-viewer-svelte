@@ -8,10 +8,8 @@
     import StatusBar from '$components/StatusBar.svelte';
     import TocOverlay from '$components/TocOverlay.svelte';
 
-    // 1. Receive the pre-calculated data from +page.ts
     let { data } = $props();
 
-    // 2. Derive state from the data
     let content = $derived(data.content);
     let tocItems = $derived(data.tocItems);
 
@@ -19,15 +17,20 @@
     let audioEl = $state<HTMLAudioElement>();
     let frameId: number;
 
-    // 3. Setup Physics & Audio (Browser Only)
+    // Helper for music source (same as before)
+    const musicSrc = $derived.by(() => {
+        const url = appState.config.musicUrl;
+        if (url.startsWith('http')) return url;
+        const clean = url.startsWith('/') ? url.slice(1) : url;
+        return `${base}/${clean}`;
+    });
+
     onMount(() => {
-        // Reset Physics State
         appState.y = 0;
         appState.velocity = 0;
         appState.isPlaying = true;
         appState.audioActive = true;
 
-        // Start Loop
         const loop = () => {
             if (appState.isPlaying) appState.update();
             frameId = requestAnimationFrame(loop);
@@ -42,16 +45,20 @@
         appState.isPlaying = false;
     });
 
-    // Reactive Audio Handling
     $effect(() => {
         if (!audioEl) return;
-        // Simple safe-check for play/pause
         appState.audioActive ? audioEl.play().catch(()=>{}) : audioEl.pause();
     });
 
     function handleKey(e: KeyboardEvent) {
+        // FIX: Prevent browser scrolling for navigation keys
+        if (['ArrowUp', 'ArrowDown', 'Space'].includes(e.code)) {
+            e.preventDefault();
+        }
+
         if (e.code === 'Backspace') goto(`${base}/`);
         if (e.code === 'Escape') appState.isMenuOpen = !appState.isMenuOpen;
+        
         appState.keys.add(e.code);
     }
 </script>
@@ -84,7 +91,7 @@
     
     <audio 
         bind:this={audioEl} 
-        src="{base}/music01.mp3" 
+        src={musicSrc} 
         loop 
         crossorigin="anonymous"
     ></audio>

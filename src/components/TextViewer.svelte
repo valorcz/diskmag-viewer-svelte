@@ -1,7 +1,7 @@
 <script lang="ts">
     import { appState } from '$lib/physics.svelte';
     import { VirtualScroller } from '$lib/virtual.svelte';
-    import WireframeWidget from '$components/WireframeWidget.svelte'; // Import the widget
+    import WireframeWidget from '$components/WireframeWidget.svelte';
 
     let { chunks, onReady } = $props();
     const scroller = new VirtualScroller();
@@ -27,7 +27,7 @@
     }
 </script>
 
-<div id="scroll-container">
+<div id="scroll-container" class:debug-mode={appState.config.debug}>
     <div id="content" style:transform="translateY({appState.y.toFixed(1)}px)">
         {#each scroller.getVisible(appState.y, appState.viewport).items as chunk (chunk.id)}
             <div 
@@ -45,6 +45,14 @@
                 {:else}
                     {@html chunk.html}
                 {/if}
+
+                {#if appState.config.debug}
+                    <div class="debug-overlay">
+                        <span>ID: {chunk.id}</span>
+                        <span>Y: {chunk.y.toFixed(0)}</span>
+                        <span>H: {chunk.h.toFixed(0)}</span>
+                    </div>
+                {/if}
             </div>
         {/each}
     </div>
@@ -53,21 +61,30 @@
 <style>
     #content { position: relative; width: 100%; will-change: transform; }
     
-    /* Layout for the H1 chunks */
+    /* Title Layout */
     .title-wrapper {
         display: flex;
-        align-items: center; /* Aligns cube with text center */
+        align-items: center;
         justify-content: flex-start;
     }
-    
-    /* Ensure text takes remaining space */
-    .chunk-content {
-        flex: 1;
-    }
+    .chunk-content { flex: 1; }
 
-    /* Mobile tweak: stack them on very small screens */
+    /* Mobile Tweak */
     @media (max-width: 600px) {
         .title-wrapper { flex-direction: column; align-items: flex-start; }
         :global(.scene) { margin-bottom: 1rem; }
+    }
+
+    /* Debug Styles */
+    .debug-mode .content-chunk {
+        outline: 1px dashed red;
+        background: rgba(255, 0, 0, 0.05);
+    }
+    .debug-overlay {
+        position: absolute; top: 0; right: 0;
+        background: red; color: white;
+        font-family: monospace; font-size: 10px;
+        padding: 2px 4px; z-index: 100;
+        pointer-events: none; display: flex; gap: 8px;
     }
 </style>
