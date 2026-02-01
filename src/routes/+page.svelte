@@ -57,5 +57,4 @@
     }
     .issue-id { opacity: 0.5; margin-right: 1rem; }
     .issue-title { flex: 1; font-weight: bold; text-transform: uppercase; text-align: left; }
-    .status { margin-top: 2rem; color: var(--accent); font-family: monospace; }
 </style>

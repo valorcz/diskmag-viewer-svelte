@@ -1,14 +1,13 @@
 <script lang="ts">
     import { appState } from '$lib/physics.svelte';
     import { VirtualScroller } from '$lib/virtual.svelte';
-    import { onMount } from 'svelte';
+    import WireframeWidget from '$components/WireframeWidget.svelte'; // Import the widget
 
-    let { chunks, onReady } = $props(); // Added onReady callback
+    let { chunks, onReady } = $props();
     const scroller = new VirtualScroller();
 
     $effect(() => { 
         scroller.setChunks(chunks); 
-        // Notify parent that chunks are loaded so we can build ToC
         if (chunks.length > 0) onReady(scroller);
     });
 
@@ -23,7 +22,6 @@
         return { destroy: () => obs.disconnect() };
     }
 
-    // Export helper for parent
     export function getOffset(id: number) {
         return scroller.chunks[id]?.y || 0;
     }
@@ -39,8 +37,37 @@
                 style:width="100%"
                 use:measure={chunk.id}
             >
-                {@html chunk.html}
+                {#if chunk.html.includes('<h1')}
+                    <div class="title-wrapper">
+                        <WireframeWidget />
+                        <div class="chunk-content">{@html chunk.html}</div>
+                    </div>
+                {:else}
+                    {@html chunk.html}
+                {/if}
             </div>
         {/each}
     </div>
 </div>
+
+<style>
+    #content { position: relative; width: 100%; will-change: transform; }
+    
+    /* Layout for the H1 chunks */
+    .title-wrapper {
+        display: flex;
+        align-items: center; /* Aligns cube with text center */
+        justify-content: flex-start;
+    }
+    
+    /* Ensure text takes remaining space */
+    .chunk-content {
+        flex: 1;
+    }
+
+    /* Mobile tweak: stack them on very small screens */
+    @media (max-width: 600px) {
+        .title-wrapper { flex-direction: column; align-items: flex-start; }
+        :global(.scene) { margin-bottom: 1rem; }
+    }
+</style>

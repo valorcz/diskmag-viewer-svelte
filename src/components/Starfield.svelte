@@ -10,7 +10,7 @@
         
         const stars = Array(150).fill(0).map(() => ({
             x: Math.random() * w, y: Math.random() * h,
-            s: Math.random() * 2, a: Math.random()
+            s: Math.random() * 20, a: Math.random()
         }));
 
         const loop = () => {

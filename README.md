@@ -1,5 +1,17 @@
 
-### 4. How to Build & Configure
+# Sort of an old-fashioned diskmag viewer
+
+It doesn't look old fashioned, it's using a modern
+web design, it can display markdown files, and 
+most importantly, this project doesn't make any
+sense these days, probably.
+
+I just wanted to learn more about frontend
+development, and for that reason, I vibe-coded
+something I would personally struggle with
+for quite some time.
+
+### How to Build & Configure
 
 You can build the application for any subdirectory by setting the `BASE_PATH` environment variable.
 
@@ -22,9 +34,9 @@ When building for deployment:
 
 ```bash
 # Example: deploying to https://example.com/diskmag
-BASE_PATH=/diskmag npm run build
+BASE_PATH=/diskmag.svelte npm run build
 
 ```
 
-This will produce the build in `build/` or `dist/` (depending on your adapter) with all assets and links correctly prefixed with `/diskmag`.
+This will produce the build in `build/` or `dist/` (depending on your adapter) with all assets and links correctly prefixed with `/diskmag.svelte`.
 
