@@ -42,6 +42,15 @@
                         <WireframeWidget />
                         <div class="chunk-content">{@html chunk.html}</div>
                     </div>
+
+                {:else if chunk.html.includes('class="end-marker"')}
+                    <div class="title-wrapper footer-chunk">
+                        <WireframeWidget />
+                        <div class="chunk-content end-text">
+                            // END OF TRANSMISSION //
+                        </div>
+                    </div>
+
                 {:else}
                     {@html chunk.html}
                 {/if}
@@ -61,17 +70,34 @@
 <style>
     #content { position: relative; width: 100%; will-change: transform; }
     
-    /* Title Layout */
     .title-wrapper {
         display: flex;
         align-items: center;
         justify-content: flex-start;
+        /* Ensure cube has space */
+        gap: 2rem; 
     }
     .chunk-content { flex: 1; }
 
+    /* FOOTER STYLES */
+    .footer-chunk {
+        /* 1/3 Viewport Height */
+        min-height: 33vh; 
+        align-items: flex-start; /* Align cube to top of footer area */
+        padding-top: 2rem;
+        opacity: 0.5; /* Slightly dimmed */
+    }
+    .end-text {
+        font-family: monospace;
+        font-size: 1.2rem;
+        color: var(--accent);
+        letter-spacing: 0.2em;
+        margin-top: 1rem; /* Align text with cube visual center */
+    }
+
     /* Mobile Tweak */
     @media (max-width: 600px) {
-        .title-wrapper { flex-direction: column; align-items: flex-start; }
+        .title-wrapper { flex-direction: column; align-items: flex-start; gap: 1rem; }
         :global(.scene) { margin-bottom: 1rem; }
     }
 
@@ -85,6 +111,6 @@
         background: red; color: white;
         font-family: monospace; font-size: 10px;
         padding: 2px 4px; z-index: 100;
-        pointer-events: none; display: flex; gap: 8px;
+        pointer-events: none;
     }
 </style>
