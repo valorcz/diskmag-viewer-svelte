@@ -22,5 +22,11 @@
 		"title": "Security Checklist",
 		"file": "issues/issue04.md",
 		"date": "FEB 2026"
+	},
+	{
+		"id": "05",
+		"title": "CVESs and All the Complexity Around",
+		"file": "issues/issue05.md",
+		"date": "FEB 2026"
 	}
 ]

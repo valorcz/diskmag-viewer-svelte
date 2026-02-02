@@ -1,0 +1,8 @@
+{
+	"enableStarfield": true,
+	"enableVisualizer": true,
+	"musicUrl": "/music01.mp3",
+	"debug": false,
+	"theme": "dark",
+	"accentColor": "#ff6b00"
+}

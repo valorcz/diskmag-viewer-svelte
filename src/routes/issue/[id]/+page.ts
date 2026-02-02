@@ -23,6 +23,13 @@ export const load = async ({ params, fetch }) => {
 
         // 3. Parse & Process (Server/Build Side)
         const text = await fileRes.text();
+
+	marked.use({
+	  pedantic: false,
+	  gfm: true,
+	  breaks: false
+	});
+
         const html = await marked.parse(text);
         
         // Split content into chunks for the virtual scroller

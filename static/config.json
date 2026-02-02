@@ -1,6 +1,6 @@
 {
-	"enableStarfield": false,
-	"enableVisualizer": false,
+	"enableStarfield": true,
+	"enableVisualizer": true,
 	"musicUrl": "/music01.mp3",
 	"debug": true,
 	"theme": "dark",
