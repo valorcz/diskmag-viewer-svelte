@@ -1,3 +1,19 @@
+---
+id: "04"
+title: "Checklist for Application Security"
+authors:
+  - name: "Vašek Lorenc"
+    handle: "valorcz"
+created: "2026-02-18"
+category: "Application Security"
+labels:
+  - "appsec"
+  - "checklist"
+  - "devsecops"
+  - "code-scanning"
+summary: "Comprehensive assessment checklist for evaluating and hardening AppSec across SDLC."
+---
+
 # Checklist for Application Security
 
 This assessment checklist focuses on evaluating and enhancing the **Application Security** aspect of your software development lifecycle, ensuring robust security measures, compliance with regulations, proactive threat mitigation, and fostering a culture of security awareness.

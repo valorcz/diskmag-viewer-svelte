@@ -1,3 +1,19 @@
+---
+id: "05"
+title: "CVEs and All the Complexity Around"
+authors:
+  - name: "Vašek Lorenc"
+    handle: "valorcz"
+created: "2026-02-25"
+category: "Vulnerability Research"
+labels:
+  - "cve"
+  - "vulnerabilities"
+  - "appsec"
+  - "threat-modeling"
+summary: "Exploring the CVE ecosystem, configuration pitfalls, taxonomy, and scoring nuances."
+---
+
 # CVEs and All the Complexity Around
 
 ## Brief Summary
@@ -86,7 +102,7 @@ Some resources I used for creating this presentation/talk/material.
 	- https://www.threatdown.com/blog/the-mystery-of-the-cves-that-are-not-vulnerabilities/
 	- https://samueleresca.net/notes-on-cve-assessment/
 	- NVD backlog issues
-		- cybersecuritydive.com/news/nist-national-vulnerability-database/712826/
+		- https://www.cybersecuritydive.com/news/nist-national-vulnerability-database/712826/
 		- https://www.securityweek.com/cve-and-nvd-a-weak-and-fractured-source-of-vulnerability-truth/
 		- https://www.infosecurity-magazine.com/news/nist-cve-stop-questioned/
 - Software Bill of Materials

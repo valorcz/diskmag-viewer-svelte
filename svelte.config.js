@@ -4,6 +4,9 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
+	compilerOptions: {
+		runes: true
+	},
 	preprocess: vitePreprocess(),
 	kit: {
 		// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
@@ -21,11 +24,11 @@ const config = {
 		alias: {
 			$components: 'src/components',
 			// $lib is added automatically, but you can explicitly add it if you want
-			$lib: 'src/lib' 
+			$lib: 'src/lib'
 		},
 		paths: {
-		    // If the env variable is set, use it. Otherwise default to empty string.
-		    base: process.env.BASE_PATH || ''
+			// If the env variable is set, use it. Otherwise default to empty string.
+			base: process.env.BASE_PATH || ''
 		}
 	}
 };

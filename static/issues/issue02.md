@@ -1,6 +1,26 @@
+---
+id: "02"
+title: "Medvídek Pú"
+authors:
+  - name: "A.A. Milne"
+  - name: "Sidney Páral"
+created: "2026-02-01"
+category: "Literature & Parody"
+labels:
+  - "fiction"
+  - "satire"
+  - "humor"
+music: "02"
+summary: "Kultovní parodie o tom, jak Medvídkovi Pú jednoho odpoledne došla trpělivost."
+enhanceDialogue: true
+---
+
 # Medvídkovi Pú ruplo v palici
 
-## Napsal A.A.Milne (Internet) Pro NP přeložil Sidney Páral
+> Napsal A.A.Milne (Internet) <br />
+> Pro NP přeložil Sidney Páral
+
+## Ve Stoakrovém lese...
 
 Ve Stoakrovém lese byl docela klid. Stromy si šeptaly, jak vítr províval jejich
 listím. Pod rozložitým dubem žil medvídek Pú. Zevnitř Púovy chaloupky vycházelo

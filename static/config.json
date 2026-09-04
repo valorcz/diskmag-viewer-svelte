@@ -1,8 +1,19 @@
 {
 	"enableStarfield": true,
 	"enableVisualizer": false,
-	"musicUrl": "/music01.mp3",
+	"musicUrl": "/music/track01.mp3",
 	"debug": false,
 	"theme": "dark",
-	"accentColor": "#ff6b00"
+	"enhanceFictionDialogue": true, /* Set to false to revert fiction dialogue quotes to standard text */
+	/* --- Available Demoscene Accent Palettes (Uncomment one to activate) --- */
+	/* "accentColor": "#ff6b00", // Cyber Neon Orange (Default / The Verge) */
+	/* "accentColor": "#00e5ff", // Amiga OCS Copper Cyan */
+	/* "accentColor": "#00ff66", // P1 Phosphor Terminal Green */
+	/* "accentColor": "#ff007f", // Synthwave Plasma Magenta */
+	 "accentColor": "#ffb700", /* Hercules Amber Phosphor */
+	/* "accentColor": "#ccff00", // Acid Cyber Lime */
+	/* "accentColor": "#38bdf8" // SGI IRIX Indigo / Electric Cobalt (Active) */
+	/* "accentColorLight": "#0676a8", // Optional Light mode primary override (auto-calibrated for WCAG AA if omitted) */
+	/* "accentSecondary": "#f8d33a", // Optional Duotone secondary override (auto-computed if omitted) */
+	/* "accentSecondaryLight": "#856c05" // Optional Light mode secondary override (auto-calibrated if omitted) */
 }

@@ -1,3 +1,19 @@
+---
+id: "03"
+title: "Přednáška: Memory Analysis Toolbox"
+authors:
+  - name: "Vašek Lorenc"
+    handle: "valorcz"
+created: "2026-02-12"
+category: "Forensics & Systems"
+labels:
+  - "memory-analysis"
+  - "vagrant"
+  - "security"
+  - "virtualbox"
+summary: "Vagrant toolbox setup for hands-on memory analysis and forensics exercises."
+---
+
 # Memory Analysis Toolbox
 
 Well, "toolbox" could be an overstatement, but this Vagrant image builds a set

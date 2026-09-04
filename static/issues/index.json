@@ -3,30 +3,178 @@
 		"id": "01",
 		"title": "THE RENDER LOOP",
 		"file": "issues/issue01.md",
-		"date": "JAN 2026"
+		"date": "2026-01-10",
+		"created": "2026-01-10",
+		"authors": [
+			{
+				"name": "Vašek Lorenc",
+				"handle": "valorcz"
+			}
+		],
+		"category": "Graphics & Demoscene",
+		"labels": [
+			"demoscene",
+			"canvas",
+			"shaders",
+			"retro"
+		],
+		"music": "01",
+		"summary": "Reviving 1990s Amiga demoparty visual fidelity in modern web technology."
 	},
 	{
 		"id": "02",
-		"title": "Medvídek Pů",
+		"title": "Medvídek Pú",
 		"file": "issues/issue02.md",
-		"date": "FEB 2026"
+		"date": "2026-02-01",
+		"created": "2026-02-01",
+		"authors": [
+			{
+				"name": "A.A. Milne"
+			},
+			{
+				"name": "Sidney Páral"
+			}
+		],
+		"category": "Literature & Parody",
+		"labels": [
+			"fiction",
+			"satire",
+			"humor"
+		],
+		"music": "02",
+		"summary": "Kultovní parodie o tom, jak Medvídkovi Pú jednoho odpoledne došla trpělivost."
 	},
 	{
 		"id": "03",
-		"title": "Přednáška",
+		"title": "Přednáška: Memory Analysis Toolbox",
 		"file": "issues/issue03.md",
-		"date": "FEB 2026"
+		"date": "2026-02-12",
+		"created": "2026-02-12",
+		"authors": [
+			{
+				"name": "Vašek Lorenc",
+				"handle": "valorcz"
+			}
+		],
+		"category": "Forensics & Systems",
+		"labels": [
+			"memory-analysis",
+			"vagrant",
+			"security",
+			"virtualbox"
+		],
+		"summary": "Vagrant toolbox setup for hands-on memory analysis and forensics exercises."
 	},
 	{
 		"id": "04",
-		"title": "Security Checklist",
+		"title": "Checklist for Application Security",
 		"file": "issues/issue04.md",
-		"date": "FEB 2026"
+		"date": "2026-02-18",
+		"created": "2026-02-18",
+		"authors": [
+			{
+				"name": "Vašek Lorenc",
+				"handle": "valorcz"
+			}
+		],
+		"category": "Application Security",
+		"labels": [
+			"appsec",
+			"checklist",
+			"devsecops",
+			"code-scanning"
+		],
+		"summary": "Comprehensive assessment checklist for evaluating and hardening AppSec across SDLC."
 	},
 	{
 		"id": "05",
-		"title": "CVESs and All the Complexity Around",
+		"title": "CVEs and All the Complexity Around",
 		"file": "issues/issue05.md",
-		"date": "FEB 2026"
+		"date": "2026-02-25",
+		"created": "2026-02-25",
+		"authors": [
+			{
+				"name": "Vašek Lorenc",
+				"handle": "valorcz"
+			}
+		],
+		"category": "Vulnerability Research",
+		"labels": [
+			"cve",
+			"vulnerabilities",
+			"appsec",
+			"threat-modeling"
+		],
+		"summary": "Exploring the CVE ecosystem, configuration pitfalls, taxonomy, and scoring nuances."
+	},
+	{
+		"id": "06",
+		"title": "AUTHORING & EXTENDING // ADDING DISKMAG ARTICLES",
+		"file": "issues/issue06.md",
+		"date": "2026-03-01",
+		"created": "2026-03-01",
+		"updated": "2026-03-04",
+		"authors": [
+			{
+				"name": "Vašek Lorenc",
+				"handle": "valorcz"
+			}
+		],
+		"category": "Engineering & Pipeline",
+		"labels": [
+			"svelte5",
+			"diskmag",
+			"markdown",
+			"frontmatter",
+			"virtual-scroller"
+		],
+		"music": "03",
+		"summary": "Technical guide on authoring diskmag issues, frontmatter metadata, and the virtualization pipeline."
+	},
+	{
+		"id": "07",
+		"title": "SLIDEV: DEVELOPER-FIRST SLIDE DECKS IN PURE MARKDOWN",
+		"file": "issues/issue07.md",
+		"date": "2026-03-05",
+		"created": "2026-03-05",
+		"authors": [
+			{
+				"name": "Gemini Antigravity",
+				"handle": "antigravity"
+			}
+		],
+		"category": "Frontend & Developer Tooling",
+		"labels": [
+			"slidev",
+			"markdown",
+			"vite",
+			"vue3",
+			"dx"
+		],
+		"music": "02",
+		"summary": "A deep dive into Slidev's Markdown-driven architecture, Vite compile pipeline, Vue 3 reactivity, and dynamic Monaco integration."
+	},
+	{
+		"id": "08",
+		"title": "ANATOMY OF AN ELF: DEEP BINARY DISSECTION",
+		"file": "issues/issue08.md",
+		"date": "2026-03-07",
+		"created": "2026-03-07",
+		"authors": [
+			{
+				"name": "Vašek Lorenc",
+				"handle": "valorcz"
+			}
+		],
+		"category": "Systems & Binary Forensics",
+		"labels": [
+			"elf",
+			"binary-analysis",
+			"reverse-engineering",
+			"linux",
+			"kernel"
+		],
+		"music": "04",
+		"summary": "Dissecting the Executable and Linkable Format from System V ABI origins to headers, program segments, and modern exploit mitigations."
 	}
 ]

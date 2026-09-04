@@ -1,3 +1,20 @@
+---
+id: "01"
+title: "THE RENDER LOOP"
+authors:
+  - name: "Vašek Lorenc"
+    handle: "valorcz"
+created: "2026-01-10"
+category: "Graphics & Demoscene"
+labels:
+  - "demoscene"
+  - "canvas"
+  - "shaders"
+  - "retro"
+music: "01"
+summary: "Reviving 1990s Amiga demoparty visual fidelity in modern web technology."
+---
+
 # THE RENDER LOOP
 ## ISSUE 01
 

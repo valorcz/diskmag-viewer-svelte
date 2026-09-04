@@ -1,112 +1,130 @@
 <script lang="ts">
-    import { onDestroy } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
+	import { appState } from '$lib/physics.svelte';
 
-    // Receive the audio element from the parent
-    let { audio } = $props();
+	// Receive the audio element from the parent
+	let { audio }: { audio?: HTMLAudioElement } = $props();
 
-    let canvas: HTMLCanvasElement;
-    let ctx: CanvasRenderingContext2D | null;
-    let audioCtx: AudioContext;
-    let analyser: AnalyserNode;
-    let source: MediaElementAudioSourceNode;
-    let frameId: number;
-    let isConnected = false;
+	let canvas: HTMLCanvasElement;
+	let ctx: CanvasRenderingContext2D | null = null;
+	let audioCtx: AudioContext | null = null;
+	let analyser: AnalyserNode | null = null;
+	let source: MediaElementAudioSourceNode | null = null;
+	let dataArray: Uint8Array<ArrayBuffer> | null = null;
+	let frameId: number | null = null;
+	let isConnected = false;
+	let resizeObserver: ResizeObserver | null = null;
+	let width = 0;
+	let height = 0;
 
-    function init() {
-        if (!audio || isConnected) return;
+	function updateSize() {
+		if (!canvas) return;
+		const rect = canvas.getBoundingClientRect();
+		width = Math.round(rect.width);
+		height = Math.round(rect.height);
+		if (canvas.width !== width || canvas.height !== height) {
+			canvas.width = width;
+			canvas.height = height;
+		}
+	}
 
-        try {
-            const AudioContext = window.AudioContext || (window as any).webkitAudioContext;
-            audioCtx = new AudioContext();
+	function init() {
+		if (!audio || isConnected) return;
 
-            analyser = audioCtx.createAnalyser();
-            // FFT Size determines the resolution. 
-            // 2048 is standard for a smooth line (oscilloscope style)
-            analyser.fftSize = 2048; 
-            
-            source = audioCtx.createMediaElementSource(audio);
-            source.connect(analyser);
-            analyser.connect(audioCtx.destination);
-            
-            isConnected = true;
-            draw();
-        } catch (e) {
-            console.warn("Visualizer init failed:", e);
-        }
-    }
+		try {
+			const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+			audioCtx = new AudioContextClass();
 
-    function draw() {
-        if (!canvas || !analyser) return;
-        frameId = requestAnimationFrame(draw);
+			analyser = audioCtx.createAnalyser();
+			analyser.fftSize = 1024; // Smooth line, lightweight buffer
+			dataArray = new Uint8Array(analyser.frequencyBinCount);
 
-        // 1. Setup Data Array
-        const bufferLength = analyser.frequencyBinCount;
-        const dataArray = new Uint8Array(bufferLength);
-        
-        // IMPORTANT: For a line graph (waveform), use 'getByteTimeDomainData'
-        // 'getByteFrequencyData' is for bar charts (spectrum)
-        analyser.getByteTimeDomainData(dataArray); 
+			source = audioCtx.createMediaElementSource(audio);
+			source.connect(analyser);
+			analyser.connect(audioCtx.destination);
 
-        // 2. Resize Canvas if needed
-        if (canvas.width !== canvas.offsetWidth) {
-            canvas.width = canvas.offsetWidth;
-            canvas.height = canvas.offsetHeight;
-        }
+			isConnected = true;
+			if (audioCtx.state === 'suspended') {
+				audioCtx.resume().catch(() => {});
+			}
+			draw();
+		} catch (e) {
+			console.warn('Visualizer init failed:', e);
+		}
+	}
 
-        ctx = canvas.getContext('2d')!;
-        const w = canvas.width;
-        const h = canvas.height;
+	function draw() {
+		if (!canvas || !analyser || !dataArray) return;
+		frameId = requestAnimationFrame(draw);
 
-        // 3. Clear & Style
-        ctx.clearRect(0, 0, w, h);
-        ctx.lineWidth = 2;
-        
-        // Get theme color
-        const style = getComputedStyle(canvas);
-        ctx.strokeStyle = style.getPropertyValue('--accent').trim() || '#ff6600';
-        
-        ctx.beginPath();
+		analyser.getByteTimeDomainData(dataArray);
 
-        // 4. Draw the Wave
-        const sliceWidth = w * 1.0 / bufferLength;
-        let x = 0;
+		if (!ctx) ctx = canvas.getContext('2d');
+		if (!ctx || width === 0 || height === 0) return;
 
-        for (let i = 0; i < bufferLength; i++) {
-            const v = dataArray[i] / 128.0; // 128 is the "zero" line in TimeDomain
-            const y = v * (h / 2); // Center it vertically
+		ctx.clearRect(0, 0, width, height);
+		ctx.lineWidth = 2;
+		ctx.strokeStyle = appState.config.accentColor || '#38bdf8';
 
-            if (i === 0) {
-                ctx.moveTo(x, y);
-            } else {
-                ctx.lineTo(x, y);
-            }
+		ctx.beginPath();
+		const bufferLength = dataArray.length;
+		const sliceWidth = width / bufferLength;
+		let x = 0;
 
-            x += sliceWidth;
-        }
+		for (let i = 0; i < bufferLength; i++) {
+			const v = dataArray[i] / 128.0;
+			const y = v * (height / 2);
 
-        ctx.lineTo(canvas.width, canvas.height / 2);
-        ctx.stroke();
-    }
+			if (i === 0) {
+				ctx.moveTo(x, y);
+			} else {
+				ctx.lineTo(x, y);
+			}
 
-    $effect(() => {
-        if (audio && !isConnected) {
-            if (!audio.paused) init();
-            else audio.addEventListener('play', init, { once: true });
-        }
-    });
+			x += sliceWidth;
+		}
 
-    onDestroy(() => {
-        if (typeof window !== 'undefined' && frameId) cancelAnimationFrame(frameId);
-    });
+		ctx.lineTo(width, height / 2);
+		ctx.stroke();
+	}
+
+	onMount(() => {
+		updateSize();
+		resizeObserver = new ResizeObserver(() => updateSize());
+		resizeObserver.observe(canvas);
+	});
+
+	$effect(() => {
+		if (audio && !isConnected) {
+			if (!audio.paused) init();
+			else
+				audio.addEventListener(
+					'play',
+					() => {
+						if (audioCtx?.state === 'suspended') audioCtx.resume();
+						init();
+					},
+					{ once: true }
+				);
+		}
+	});
+
+	onDestroy(() => {
+		if (typeof window !== 'undefined' && frameId) cancelAnimationFrame(frameId);
+		resizeObserver?.disconnect();
+		if (audioCtx && audioCtx.state !== 'closed') {
+			audioCtx.close().catch(() => {});
+		}
+	});
 </script>
 
 <canvas bind:this={canvas} class="visualizer-canvas"></canvas>
 
 <style>
-    .visualizer-canvas {
-        width: 100%;
-        height: 100%;
-        display: block;
-        opacity: 0.8;
-    }
+	.visualizer-canvas {
+		width: 100%;
+		height: 100%;
+		display: block;
+		opacity: 0.8;
+	}
 </style>
